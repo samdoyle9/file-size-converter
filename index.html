@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File Size Converter</title>
+<style>
+body{font-family:Arial;background:#f0fdf4;padding:25px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:9px 0;box-sizing:border-box}
+button{background:#15803d;color:white;border:0;cursor:pointer}
+#result{background:#dcfce7;padding:15px;border-radius:8px;line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+<h1>File Size Converter</h1>
+<label>Enter File Size</label>
+<input id="size" type="number" min="0" step="any" placeholder="Enter size">
+<label>Select Unit</label>
+<select id="unit">
+<option value="B">Bytes</option>
+<option value="KB">Kilobytes</option>
+<option value="MB">Megabytes</option>
+<option value="GB">Gigabytes</option>
+<option value="TB">Terabytes</option>
+</select>
+<button id="convert">Convert Size</button>
+<div id="result">Conversion results will appear here.</div>
+</main>
+<script>
+const size=document.getElementById("size");
+const unit=document.getElementById("unit");
+const result=document.getElementById("result");
+
+document.getElementById("convert").onclick=()=>{
+if(size.value===""||!Number.isFinite(Number(size.value))||Number(size.value)<0){
+result.textContent="Enter a valid file size.";
+return;
+}
+const factors={B:1,KB:1024,MB:1024**2,GB:1024**3,TB:1024**4};
+const bytes=Number(size.value)*factors[unit.value];
+const units=["B","KB","MB","GB","TB"];
+let output="<strong>Converted Size</strong>";
+units.forEach(name=>{
+output+="<br>"+name+": "+(bytes/factors[name]).toFixed(4);
+});
+result.innerHTML=output;
+};
+</script>
+</main>
+</body>
+</html>
