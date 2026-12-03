@@ -10,3 +10,5 @@ A simple tool for converting file size units.
 
 ## Purpose
 To make file size conversion simple.
+## Usage
+Enter a file size and select the units to convert its value.
